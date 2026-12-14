@@ -1,4 +1,3 @@
-import { FileDown } from "lucide-react";
 import { useState } from "react";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "./ui/dialog";
 import { resumeFile } from "../data/profile";
@@ -12,58 +11,41 @@ function startResumeDownload() {
   link.remove();
 }
 
-export function ResumeDownload({ variant = "button" }: { variant?: "button" | "card" }) {
+export function ResumeDownload() {
   const [open, setOpen] = useState(false);
 
-  function downloadAndAsk() {
+  function confirmDownload() {
     startResumeDownload();
-    setOpen(true);
+    setOpen(false);
   }
 
   return (
     <>
-      {variant === "card" ? (
-        <button
-          type="button"
-          onClick={downloadAndAsk}
-          className="card block w-full cursor-pointer text-left hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal-lg transition-transform"
-        >
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <FileDown className="size-6 shrink-0" aria-hidden="true" />
-              <div className="min-w-0">
-                <div className="font-display font-bold text-lg">Resume</div>
-                <div className="text-xs text-foreground/70 break-all">{resumeFile.filename}</div>
-              </div>
-            </div>
-            <span className="font-display uppercase tracking-widest text-xs shrink-0">
-              Download →
-            </span>
-          </div>
-        </button>
-      ) : (
-        <button type="button" onClick={downloadAndAsk} className="btn-hero-primary cursor-pointer">
-          Download resume
-        </button>
-      )}
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="nav-segmented-item cursor-pointer border-y-0 border-l-0 bg-transparent"
+      >
+        Resume
+      </button>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="z-[80] max-w-sm gap-0 rounded-none border-2 border-border bg-surface p-6 text-foreground shadow-brutal sm:rounded-none">
           <DialogTitle className="font-display text-xl font-extrabold tracking-tight text-foreground">
-            Did the resume download?
+            Download the resume?
           </DialogTitle>
           <DialogDescription className="mt-2 text-sm leading-relaxed text-foreground/80">
-            Check your downloads for {resumeFile.filename}.
+            {resumeFile.filename}
           </DialogDescription>
           <div className="mt-6 flex flex-col sm:flex-row gap-3">
-            <DialogClose className="btn-hero-primary cursor-pointer">Yes, I have it</DialogClose>
             <button
               type="button"
-              onClick={startResumeDownload}
-              className="btn-hero-tertiary cursor-pointer"
+              onClick={confirmDownload}
+              className="btn-hero-primary cursor-pointer"
             >
-              Download again
+              Download
             </button>
+            <DialogClose className="btn-hero-tertiary cursor-pointer">Not now</DialogClose>
           </div>
         </DialogContent>
       </Dialog>

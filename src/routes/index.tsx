@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "motion/react";
 import { projects } from "../data/projects";
-import { ResumeDownload } from "../components/ResumeDownload";
 import { AvatarPlaceholder, PlaceholderImage } from "../components/PlaceholderImage";
 import { Reveal } from "../components/Reveal";
 import { TypingTagline } from "../components/TypingTagline";
@@ -96,7 +95,6 @@ function HomePage() {
             className="flex flex-col sm:flex-row gap-5 mt-1 md:mt-0"
           >
             <Link to="/work" className="btn-hero-primary">View work</Link>
-            <ResumeDownload />
             <Link to="/contact" className="btn-hero-tertiary">Get in touch</Link>
           </motion.div>
         </div>

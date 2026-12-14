@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PlaceholderImage } from "../components/PlaceholderImage";
 import { Reveal } from "../components/Reveal";
-import { ResumeDownload } from "../components/ResumeDownload";
 import { education, experience, highlights } from "../data/profile";
 
 export const Route = createFileRoute("/about")({
@@ -199,10 +198,7 @@ function AboutPage() {
         </Reveal>
       </section>
 
-      <div className="flex flex-col sm:flex-row gap-5">
-        <Link to="/work" className="btn-hero-primary">View my work</Link>
-        <ResumeDownload />
-      </div>
+      <Link to="/work" className="btn-hero-primary">View my work</Link>
     </div>
   );
 }

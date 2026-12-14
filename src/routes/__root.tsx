@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { resumeFile } from "../data/profile";
+import { ResumeDownload } from "../components/ResumeDownload";
 import { socialLinks } from "../data/social";
 
 function NotFoundComponent() {
@@ -144,9 +144,7 @@ function Header() {
             {n.label}
           </Link>
         ))}
-        <a href={resumeFile.href} download={resumeFile.filename} className="nav-segmented-item">
-          Resume
-        </a>
+        <ResumeDownload />
       </nav>
     </motion.header>
   );
