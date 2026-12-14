@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "motion/react";
 import { projects } from "../data/projects";
+import { ResumeDownload } from "../components/ResumeDownload";
 import { AvatarPlaceholder, PlaceholderImage } from "../components/PlaceholderImage";
 import { Reveal } from "../components/Reveal";
 import { TypingTagline } from "../components/TypingTagline";
@@ -15,15 +16,15 @@ const PILLARS = [
     id: "cnv",
     title: "CNV",
     slug: "cnv" as const,
-    body: "A Celo-native research marketplace connecting African researchers with verified participants. Participants earn GoodDollar (G$) rewards through Pax (mobile app); researchers run studies via Rez (dashboard). Founded 2024 at Build with Celo 7.",
-    asset: "logo-canvassing",
+    body: "CNV (formerly Canvassing) is the brand of CNV Labs KO XYZ Limited — a Celo-native research marketplace connecting African researchers with verified participants. Participants earn GoodDollar (G$) through Pax; researchers run studies via Rez. Founded 2024 at Build with Celo 7.",
+    asset: "logo-cnv",
     cta: "Read case →",
   },
   {
     id: "celina",
     title: "Celina",
     slug: "celina" as const,
-    body: "A solo-built Celo agent stack — TypeScript SDK, stdio MCP (116 tools), hosted MCP and A2A (50 tools), and Celeste wallet chat. DeFi, governance, GoodDollar, and on-chain reads. Published on npm as @andrewkimjoseph/celina-sdk.",
+    body: "A solo-built Celo agent stack — TypeScript SDK, stdio MCP (116 tools), hosted MCP and A2A (50 tools), and Celeste wallet chat. DeFi, governance, GoodDollar, and on-chain reads. Published on npm as @cnvlabskoxyz/celina-sdk.",
     asset: "logo-celina",
     cta: "Read case →",
   },
@@ -84,7 +85,7 @@ function HomePage() {
               transition={{ delay: 0.3, duration: 0.5 }}
               className="text-base text-foreground/80 leading-relaxed"
             >
-              I co-founded CNV, built Celina from scratch, and co-lead
+              I co-founded CNV at CNV Labs KO XYZ, built Celina from scratch, and co-lead
               Salamander Tech Hub in Kenya.
             </motion.p>
           </div>
@@ -95,6 +96,7 @@ function HomePage() {
             className="flex flex-col sm:flex-row gap-5 mt-1 md:mt-0"
           >
             <Link to="/work" className="btn-hero-primary">View work</Link>
+            <ResumeDownload />
             <Link to="/contact" className="btn-hero-tertiary">Get in touch</Link>
           </motion.div>
         </div>

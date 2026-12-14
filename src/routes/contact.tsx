@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Github, Linkedin, Mail } from "lucide-react";
 import type { ReactNode } from "react";
+import { ResumeDownload } from "../components/ResumeDownload";
 import { Reveal } from "../components/Reveal";
 import { socialLinks } from "../data/social";
 
@@ -89,8 +90,11 @@ function ContactPage() {
       </Reveal>
 
       <div className="flex flex-col gap-5">
+        <Reveal>
+          <ResumeDownload variant="card" />
+        </Reveal>
         {LINKS.map((l, i) => (
-          <Reveal key={l.label} delay={i * 0.04}>
+          <Reveal key={l.label} delay={(i + 1) * 0.04}>
             <a
               href={l.url}
               {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}

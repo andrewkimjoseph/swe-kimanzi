@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { resumeFile } from "../data/profile";
 import { socialLinks } from "../data/social";
 
 function NotFoundComponent() {
@@ -61,21 +62,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Founder of CNV, creator of Celina, and co-founder of Salamander Tech Hub. Research marketplaces, AI agents, and open-source communities in Africa.",
+          "Co-founder of CNV at CNV Labs KO XYZ Limited, creator of Celina, and co-founder of Salamander Tech Hub. Research marketplaces, AI agents, and open-source communities in Africa.",
       },
       { name: "author", content: "Andrew Kim Joseph" },
       { property: "og:title", content: "Andrew Kim Joseph | Founder & Builder on Celo" },
       {
         property: "og:description",
         content:
-          "Founder of CNV, creator of Celina, and co-founder of Salamander Tech Hub. Research marketplaces, AI agents, and open-source communities in Africa.",
+          "Co-founder of CNV at CNV Labs KO XYZ Limited, creator of Celina, and co-founder of Salamander Tech Hub. Research marketplaces, AI agents, and open-source communities in Africa.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Andrew Kim Joseph" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@andrewkimjoseph" },
       { name: "twitter:title", content: "Andrew Kim Joseph | Founder & Builder on Celo" },
-      { name: "twitter:description", content: "Founder of CNV, creator of Celina, and co-founder of Salamander Tech Hub. Research marketplaces, AI agents, and open-source communities in Africa." },
+      { name: "twitter:description", content: "Co-founder of CNV at CNV Labs KO XYZ Limited, creator of Celina, and co-founder of Salamander Tech Hub. Research marketplaces, AI agents, and open-source communities in Africa." },
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/c0a4376e-6752-4dfc-a851-83bf85ac0ff7/id-preview-35d832e5--db3652a8-5083-4f7f-9f98-120518b86d0e.lovable.app-1783683993946.png" },
       { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/c0a4376e-6752-4dfc-a851-83bf85ac0ff7/id-preview-35d832e5--db3652a8-5083-4f7f-9f98-120518b86d0e.lovable.app-1783683993946.png" },
     ],
@@ -126,7 +127,7 @@ function Header() {
       initial={reduce ? false : { y: -16, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="header-bar"
+      className="header-bar flex-wrap"
     >
       <Link to="/" className="shrink-0">
         <img src="/logo.png" alt="Andrew Kim Joseph" className="h-8 w-auto" />
@@ -143,6 +144,9 @@ function Header() {
             {n.label}
           </Link>
         ))}
+        <a href={resumeFile.href} download={resumeFile.filename} className="nav-segmented-item">
+          Resume
+        </a>
       </nav>
     </motion.header>
   );
@@ -151,7 +155,7 @@ function Header() {
 function Footer() {
   return (
     <footer className="mt-16 mb-8 pt-8 border-t border-border text-center text-foreground/60 text-xs font-display">
-      <p className="uppercase tracking-widest">Andrew Kim Joseph — building on Celo</p>
+      <p className="uppercase tracking-widest">Andrew Kim Joseph — CNV Labs KO XYZ, building on Celo</p>
       <div className="mt-3 flex justify-center gap-4 text-foreground/85">
         <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" className="hover:text-primary underline underline-offset-4">GitHub</a>
         <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-primary underline underline-offset-4">LinkedIn</a>

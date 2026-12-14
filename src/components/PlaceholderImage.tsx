@@ -1,5 +1,5 @@
 const ASSET_MAP: Record<string, { url: string; fit?: "cover" | "contain" }> = {
-  "logo-canvassing": { url: "/logo-canvassing.png" },
+  "logo-cnv": { url: "/logo-cnv.png" },
   "logo-celeste": { url: "/logo-celeste.png" },
   "logo-celina": { url: "/logo-celina.png" },
   "logo-daystogo": { url: "/logo-daystogo.png", fit: "contain" },
@@ -9,7 +9,7 @@ const ASSET_MAP: Record<string, { url: string; fit?: "cover" | "contain" }> = {
   "logo-pax": { url: "/logo-pax.png" },
   "logo-rez": { url: "/logo-rez.png" },
   "logo-salamander": { url: "/logo-salamander.png" },
-  "photo-team-canvassing": { url: "/photo-team-canvassing.jpg", fit: "cover" },
+  "photo-team-cnv": { url: "/photo-team-cnv.jpg", fit: "cover" },
   "photo-salamander-community": { url: "/photo-salamander-community.jpg", fit: "cover" },
   "badge-bwc7": { url: "/badge-bwc7.png", fit: "contain" },
   "badge-celo": { url: "/badge-celo.png", fit: "contain" },

@@ -75,7 +75,12 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/about' | '/contact' | '/sitemap.xml' | '/work/$slug' | '/work/'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/sitemap.xml'
+    | '/work/$slug'
+    | '/work/'
   fileRoutesByTo: FileRoutesByTo
   to: '/' | '/about' | '/contact' | '/sitemap.xml' | '/work/$slug' | '/work'
   id:

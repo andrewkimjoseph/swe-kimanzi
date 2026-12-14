@@ -27,8 +27,8 @@ This is a content-forward portfolio and personal brand site built with **TanStac
 
 The site tells the story of three pillars:
 
-1. **CNV** — A Celo-native research marketplace connecting African researchers with verified participants. Participants earn **GoodDollar (G$)** rewards through **Pax**; researchers run studies via **Rez**.
-2. **Celina** — A solo-built Celo agent stack: TypeScript SDK, MCP server, hosted endpoint, and **Celeste** wallet chat. 54 tools for DeFi, governance, GoodDollar UBI, and on-chain reads.
+1. **CNV** — The brand of **CNV Labs KO XYZ Limited** (formerly Canvassing). A Celo-native research marketplace connecting African researchers with verified participants. Participants earn **GoodDollar (G$)** rewards through **Pax**; researchers run studies via **Rez**.
+2. **Celina** — A solo-built Celo agent stack: TypeScript SDK, MCP server, hosted endpoint, and **Celeste** wallet chat. 116 stdio tools and 50 hosted tools for DeFi, governance, GoodDollar UBI, and on-chain reads. Published as `@cnvlabskoxyz/celina-sdk`.
 3. **Salamander Tech Hub** — A Kenyan open-source tech hub co-founded by Andrew. Organized **Wajenzi Hack 1.0**, runs community programs, and supports builders across Kenya.
 
 ---
@@ -51,10 +51,11 @@ The site tells the story of three pillars:
 
 ## Features
 
-- **Homepage** — Hero intro, animated tagline, three pillar cards, featured projects, stack marquee, and ecosystem badges.
-- **Work page** — Full project grid with links to live sites and GitHub repos.
-- **About page** — Founder story, experience timeline, education, and highlights.
-- **Contact page** — Email CTA and outbound social/project links.
+- **Homepage** — Hero intro, animated tagline, three pillar cards, featured projects, stack marquee, ecosystem badges, and a resume download.
+- **Work page** — Full project grid with links to live sites and GitHub repos, including GoodReserve, CNV Payments, and the Insights API.
+- **About page** — Founder story, experience timeline, education, highlights, and a resume download.
+- **Contact page** — Email CTA, outbound social links, and a resume download.
+- **Resume** — `public/Andrew-Kim-Joseph-Resume.pdf`, generated from the same profile and project data the site renders. Regenerate with `bun run resume` (also runs before `bun build`).
 - **Brutalist design** — Hard 2px borders, offset block shadows, uppercase display type, zero border radius.
 - **Accessible motion** — Respects `prefers-reduced-motion` throughout.
 - **SEO-ready** — Per-route `<head>` metadata, Open Graph, Twitter Cards, canonical links, and sitemap.
@@ -74,6 +75,7 @@ The site tells the story of three pillars:
 │   │   ├── StackMarquee.tsx
 │   │   └── TypingTagline.tsx
 │   ├── data/                   # Static data
+│   │   ├── profile.ts
 │   │   ├── projects.ts
 │   │   └── social.ts
 │   ├── hooks/                  # Custom React hooks
@@ -130,6 +132,7 @@ The dev server starts at `http://localhost:8080` by default.
 | `bun preview` | Preview the production build locally |
 | `bun lint` | Run ESLint |
 | `bun format` | Format all files with Prettier |
+| `bun run resume` | Regenerate `public/Andrew-Kim-Joseph-Resume.pdf` from site data |
 
 ---
 

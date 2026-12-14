@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PlaceholderImage } from "../components/PlaceholderImage";
 import { Reveal } from "../components/Reveal";
+import { ResumeDownload } from "../components/ResumeDownload";
+import { education, experience, highlights } from "../data/profile";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -9,7 +11,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Founder of CNV, creator of Celina, co-founder of Salamander Tech Hub. Building research marketplaces and AI agents on Celo.",
+          "Co-founder of CNV at CNV Labs KO XYZ Limited, creator of Celina, co-founder of Salamander Tech Hub. Building research marketplaces and AI agents on Celo.",
       },
       { property: "og:title", content: "About | Andrew Kim Joseph" },
       {
@@ -22,29 +24,6 @@ export const Route = createFileRoute("/about")({
   }),
   component: AboutPage,
 });
-
-const EXPERIENCE = [
-  { period: "2024 – present", role: "Founder & Builder", org: "CNV", desc: "Building a research marketplace and AI-agent tooling on Celo, from hackathon idea to funded product." },
-  { period: "2026 – present", role: "Creator", org: "Celina", desc: "Solo-built an open-source SDK and MCP stack that gives AI agents a wallet on Celo." },
-  { period: "2025 – present", role: "Co-Founder & Technical Lead", org: "Salamander Tech Hub", desc: "Co-founded and runs technical architecture for a Kenyan open-source builder community." },
-  { period: "2023 – 2024", role: "Founding Engineer", org: "Partify", desc: "Built Partify end-to-end as founding engineer — Flutter mobile app, Stripe marketplace payouts, Firebase backend, real-time chat, and ops/admin web tools." },
-];
-
-const EDUCATION = [
-  { year: "2024", accomplishment: "Software Engineering", institution: "ALX Africa" },
-  { year: "2022", accomplishment: "Mobile App Development — Flutter", institution: "Power Learn Project" },
-  { year: "2021", accomplishment: "Bachelor of Education (Arts) — English and Literature", institution: "Kenyatta University" },
-];
-
-const HIGHLIGHTS = [
-  "Originated CNV at Build with Celo 7 (2024)",
-  "Prezenti grant recipient",
-  "Celina registered on 8004scan (agent #9263)",
-  "Celina listed in the official Celo MCP docs",
-  "8 published Celo Forum research reports",
-  "Client work with Wayst Recycling, Minilend, Exion Finance",
-  "100+ Salamander community members",
-];
 
 function AboutPage() {
   return (
@@ -63,7 +42,7 @@ function AboutPage() {
         <span className="section-label-inverse w-fit">Story</span>
 
         <Reveal>
-          <PlaceholderImage assetId="photo-team-canvassing" label="CNV founders" aspect="video" />
+          <PlaceholderImage assetId="photo-team-cnv" label="CNV founders" aspect="video" />
         </Reveal>
 
         <Reveal delay={0.05}>
@@ -72,9 +51,10 @@ function AboutPage() {
             <p className="mt-2 text-sm leading-relaxed">
               Andrew Kim Joseph is a Celo builder, Flutter and full-stack engineer, and
               founder of products at the intersection of research, rewards, and AI agents.
-              He co-founded <strong>CNV</strong> in 2024 with{" "}
+              He co-founded <strong>CNV</strong> (formerly Canvassing) in 2024 with{" "}
               <strong>Benedictors Ogada</strong> — a Kenyan developer-designer duo — and
-              leads technical vision across mobile, web, and on-chain infrastructure.
+              leads technical vision across mobile, web, and on-chain infrastructure at{" "}
+              <strong>CNV Labs KO XYZ Limited</strong>.
             </p>
           </article>
         </Reveal>
@@ -87,13 +67,16 @@ function AboutPage() {
               </Link>
             </h2>
             <p className="mt-2 text-sm leading-relaxed">
-              CNV came out of the <strong>Build with Celo 7</strong> hackathon,
-              where the theme was &ldquo;transform rewards and loyalty.&rdquo; About a
-              year later, it evolved into an umbrella with two wings:
+              CNV, formerly Canvassing, is the brand of{" "}
+              <strong>CNV Labs KO XYZ Limited</strong>. It came out of the{" "}
+              <strong>Build with Celo 7</strong> hackathon, where the theme was
+              &ldquo;transform rewards and loyalty.&rdquo; About a year later, it
+              evolved into an umbrella:
             </p>
             <ul className="mt-3 text-sm space-y-1 list-disc list-inside">
               <li><strong>CNV Insights</strong> — research marketplace (Rez + Pax + public insights)</li>
               <li><strong>CNV Intelligence</strong> — AI/agent tooling (Celina + Celeste)</li>
+              <li><strong>CNV Sales</strong> — payments API and sales dashboard</li>
             </ul>
             <p className="mt-3 text-sm italic">
               Mission: Collect data, make it useful, and share it openly.
@@ -103,8 +86,8 @@ function AboutPage() {
               <strong>GoodDollar</strong>, using G$ as the default reward currency. Eight
               research reports published on the Celo Forum covering Nigeria, Kenya, and
               South Africa. Pax production wallet ops go through the Celina SDK, so
-              Insights and Intelligence share one chain client, under the operating
-              company <strong>CNV Labs</strong>.
+              Insights and Intelligence share one chain client, operated by{" "}
+              <strong>CNV Labs KO XYZ Limited</strong>.
             </p>
           </article>
         </Reveal>
@@ -120,8 +103,8 @@ function AboutPage() {
               Solo-built <strong>Celina</strong> — a Celo-native SDK and MCP stack that
               gives LLMs and AI agents a wallet on Celo. The stack includes 116 MCP tools
               on local stdio (50 on the hosted MCP and A2A endpoints), npm packages (
-              <code className="text-xs">@andrewkimjoseph/celina-sdk</code>,{" "}
-              <code className="text-xs">@andrewkimjoseph/celina-mcp</code>), and{" "}
+              <code className="text-xs">@cnvlabskoxyz/celina-sdk</code>,{" "}
+              <code className="text-xs">@cnvlabskoxyz/celina-mcp</code>), and{" "}
               <strong>Celeste</strong> as a wallet-signed DeFAI reference app.
             </p>
           </article>
@@ -159,8 +142,8 @@ function AboutPage() {
                 </tr>
               </thead>
               <tbody>
-                {EXPERIENCE.map((e, i) => (
-                  <tr key={i} className={i < EXPERIENCE.length - 1 ? "border-b border-border" : ""}>
+                {experience.map((e, i) => (
+                  <tr key={i} className={i < experience.length - 1 ? "border-b border-border" : ""}>
                     <td className="p-3 font-display font-semibold whitespace-nowrap align-top">{e.period}</td>
                     <td className="p-3 align-top">
                       <div className="font-semibold">{e.role}</div>
@@ -190,8 +173,8 @@ function AboutPage() {
                 </tr>
               </thead>
               <tbody>
-                {EDUCATION.map((e, i) => (
-                  <tr key={i} className={i < EDUCATION.length - 1 ? "border-b border-border" : ""}>
+                {education.map((e, i) => (
+                  <tr key={i} className={i < education.length - 1 ? "border-b border-border" : ""}>
                     <td className="p-3 font-display font-semibold whitespace-nowrap align-top">{e.year}</td>
                     <td className="p-3 align-top">
                       <div className="font-semibold">{e.accomplishment}</div>
@@ -211,12 +194,15 @@ function AboutPage() {
         <span className="section-label-inverse w-fit">Highlights</span>
         <Reveal>
           <ul className="card space-y-2 text-sm list-disc list-inside">
-            {HIGHLIGHTS.map((h) => <li key={h}>{h}</li>)}
+            {highlights.map((h) => <li key={h}>{h}</li>)}
           </ul>
         </Reveal>
       </section>
 
-      <Link to="/work" className="btn-hero-primary">View my work</Link>
+      <div className="flex flex-col sm:flex-row gap-5">
+        <Link to="/work" className="btn-hero-primary">View my work</Link>
+        <ResumeDownload />
+      </div>
     </div>
   );
 }
